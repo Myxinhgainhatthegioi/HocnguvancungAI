@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngữ Văn Thông Minh Cùng AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="seal-badge"><img src="avt.jpg" alt="logo"></div>
+    <h1>Ngữ Văn Thông Minh Cùng AI</h1>
+    <div class="sub">Cùng khám phá vẻ đẹp văn chương Việt Nam</div>
+    <div class="rule"></div>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="chat">Trò chuyện</button>
+    <button class="tab-btn" data-tab="notes">Ghi chú</button>
+    <button class="tab-btn" data-tab="about">Chúng tôi</button>
+  </nav>
+
+  <div class="frame-wrap">
+    <div class="frame">
+      <div class="frame-inner">
+
+        <!-- TRÒ CHUYỆN -->
+        <section id="chat" class="active">
+          <div class="section-title">Trò chuyện cùng AI</div>
+          <p class="section-desc">Hỏi về tác phẩm, phân tích nhân vật, hay nhờ gợi ý dàn ý bài văn.</p>
+
+          <div class="chat-log" id="chatLog">
+            <div class="msg ai">
+              <div class="avatar"><img src="avt.jpg" alt="AI"></div>
+              <div class="bubble">Cô chào em! Cô là giáo viên Ngữ Văn THPT, rất vui được đồng hành cùng em trong hành trình khám phá vẻ đẹp văn chương Việt Nam.</div>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <textarea id="chatInput" placeholder="Nhập câu hỏi của bạn..." rows="2"></textarea>
+            <button class="btn-send" id="sendBtn">Gửi</button>
+          </div>
+
+          <div class="file-upload-row">
+            <label for="fileInput" class="file-label">📄 Nạp tài liệu</label>
+            <input type="file" id="fileInput" accept=".txt" hidden>
+            <span id="fileStatus" class="file-status"></span>
+          </div>
+        </section>
+
+        <!-- GHI CHÚ -->
+        <section id="notes">
+          <div class="section-title">Ghi chú văn học</div>
+          <p class="section-desc">Lưu lại những ý hay, dẫn chứng, hoặc cảm nhận của riêng bạn.</p>
+
+          <div class="note-form">
+            <input type="text" id="noteTitle" placeholder="Tiêu đề ghi chú...">
+            <textarea id="noteContent" placeholder="Nội dung ghi chú..."></textarea>
+            <button class="btn-add" id="addNoteBtn">+ Thêm ghi chú</button>
+          </div>
+
+          <div class="notes-list" id="notesList"></div>
+        </section>
+
+        <!-- CHÚNG TÔI -->
+        <section id="about">
+          <div class="section-title">Chúng tôi là ai</div>
+          <p class="section-desc">Một dự án nhỏ mang tên: "phụ thuộc AI tạo sinh (generate AI) trong học tập môn Ngữ Văn của học sinh THPT: Thực trạng và giải pháp" từ học sinh THPT Lương Thế Vinh.</p>
+
+          <div class="about-grid">
+            <div class="about-block">
+              <h4>Sứ mệnh</h4>
+              <p>Chúng tôi mong muốn giúp học sinh tiếp cận môn Ngữ văn theo cách gần gũi và dễ hiểu hơn, kết hợp giữa vẻ đẹp truyền thống của văn chương và sức mạnh của trí tuệ nhân tạo.</p>
+            </div>
+            <div class="about-block">
+              <h4>Nhiệm vụ chúng tôi</h4>
+              <p>Trò chuyện AI hỗ trợ phân tích tác phẩm và luyện viết văn, cùng công cụ ghi chú giúp bạn lưu giữ những cảm nhận, dẫn chứng quý giá trong quá trình học tập.</p>
+            </div>
+            <div class="about-block">
+              <h4>Giá trị cốt lõi</h4>
+              <p>Trân trọng ngôn từ, khuyến khích tư duy độc lập, và luôn đặt người học làm trung tâm của mọi trải nghiệm.</p>
+            </div>
+            <div class="quote">"Văn học là nhân học." — Maxim Gorky</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>AI đôi lúc có thể sai, hãy kiểm chứng lại thông tin em nhé!</footer>
+</div>
+<!-- MODAL XEM GHI CHÚ DẠNG TRANG A4 -->
+<div class="modal-overlay" id="noteModal">
+  <div class="a4-page" id="a4Page">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="a4-page-title" id="a4Title"></div>
+    <div class="a4-page-content" id="a4Content"></div>
+    <div class="a4-page-footer">
+      <button class="page-nav-btn" id="prevPageBtn">‹ Trang trước</button>
+      <span id="pageIndicator"></span>
+      <button class="page-nav-btn" id="nextPageBtn">Trang sau ›</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="java.js"></script>
+</body>
+</html>
